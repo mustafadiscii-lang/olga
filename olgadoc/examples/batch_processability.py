@@ -56,9 +56,9 @@ def _check(path: Path) -> Verdict:
     """Run :meth:`Document.processability` and pack the verdict."""
     try:
         doc = olgadoc.Document.open(str(path))
+        report = doc.processability()
     except olgadoc.OlgaError as exc:
         return Verdict(path=str(path), health="error", error=str(exc))
-    report = doc.processability()
     return Verdict(
         path=str(path),
         health=report.health,
